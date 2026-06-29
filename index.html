@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculadora Profesional de Ecuaciones Cuadráticas</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#0f172a,#2563eb,#38bdf8);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:100vh;
+
+padding:20px;
+
+}
+
+.contenedor{
+
+background:white;
+
+width:470px;
+
+border-radius:20px;
+
+padding:30px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.35);
+
+animation:entrada .8s;
+
+}
+
+@keyframes entrada{
+
+from{
+
+opacity:0;
+transform:translateY(-30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+h1{
+
+text-align:center;
+
+color:#0f172a;
+
+margin-bottom:10px;
+
+}
+
+.sub{
+
+text-align:center;
+
+color:#444;
+
+margin-bottom:15px;
+
+font-size:18px;
+
+}
+
+.formula{
+
+background:#eef5ff;
+
+padding:10px;
+
+border-radius:10px;
+
+text-align:center;
+
+font-size:24px;
+
+font-weight:bold;
+
+color:#1d4ed8;
+
+margin-bottom:20px;
+
+}
+
+input{
+
+width:100%;
+
+padding:14px;
+
+margin:8px 0;
+
+font-size:18px;
+
+border-radius:10px;
+
+border:1px solid #bbb;
+
+}
+
+input:focus{
+
+outline:none;
+
+border:2px solid #2563eb;
+
+}
+
+button{
+
+width:100%;
+
+padding:14px;
+
+margin-top:12px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.calcular{
+
+background:#2563eb;
+
+color:white;
+
+}
+
+.calcular:hover{
+
+background:#0f172a;
+
+}
+
+.limpiar{
+
+background:#16a34a;
+
+color:white;
+
+}
+
+.limpiar:hover{
+
+background:#166534;
+
+}
+
+#resultado{
+
+margin-top:25px;
+
+padding:18px;
+
+border-radius:12px;
+
+background:#f8fafc;
+
+font-size:20px;
+
+text-align:center;
+
+line-height:1.8;
+
+}
+
+footer{
+
+margin-top:30px;
+
+text-align:center;
+
+color:#555;
+
+}
+
+footer hr{
+
+margin-bottom:20px;
+
+}
+
+.nombre{
+
+font-size:24px;
+
+color:#0f172a;
+
+}
+
+.version{
+
+margin-top:8px;
+
+font-weight:bold;
+
+color:#1d4ed8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>📐 Calculadora Profesional</h1>
+
+<p class="sub">
+Resuelve ecuaciones cuadráticas
+</p>
+
+<div class="formula">
+
+ax² + bx + c = 0
+
+</div>
+
+<input type="number" id="a" placeholder="Coeficiente a">
+
+<input type="number" id="b" placeholder="Coeficiente b">
+
+<input type="number" id="c" placeholder="Coeficiente c">
+
+<button class="calcular" onclick="calcular()">
+
+🧮 Calcular Raíces
+
+</button>
+
+<button class="limpiar" onclick="limpiar()">
+
+🧹 Limpiar
+
+</button>
+
+<div id="resultado">
+
+Ingrese los coeficientes y presione
+<b>Calcular Raíces</b>.
+
+</div>
+
+<footer>
+
+<hr>
+
+<p>Desarrollado por</p>
+
+<p class="nombre">
+
+<b><i>Ing. Orlando Ramírez Rodríguez</i></b>
+
+</p>
+
+<p>
+
+© Derechos Reservados
+
+</p>
+
+<p class="version">
+
+Versión 1.0
+
+</p>
+
+</footer>
+
+</div>
+
+<script>
+
+function calcular(){
+
+let a=parseFloat(document.getElementById("a").value);
+
+let b=parseFloat(document.getElementById("b").value);
+
+let c=parseFloat(document.getElementById("c").value);
+
+let resultado=document.getElementById("resultado");
+
+if(isNaN(a)||isNaN(b)||isNaN(c)){
+
+resultado.innerHTML="<span style='color:red'><b>⚠ Ingrese todos los coeficientes.</b></span>";
+
+return;
+
+}
+
+if(a==0){
+
+resultado.innerHTML="<span style='color:red'><b>⚠ El coeficiente 'a' no puede ser cero.</b></span>";
+
+return;
+
+}
+
+let D=b*b-4*a*c;
+
+if(D>0){
+
+let x1=(-b+Math.sqrt(D))/(2*a);
+
+let x2=(-b-Math.sqrt(D))/(2*a);
+
+resultado.innerHTML=`
+
+<h2 style="color:green;">
+
+✅ Dos raíces reales diferentes
+
+</h2>
+
+<p><b>Discriminante = ${D}</b></p>
+
+<p>x₁ = <b>${x1.toFixed(5)}</b></p>
+
+<p>x₂ = <b>${x2.toFixed(5)}</b></p>
+
+`;
+
+}
+
+else if(D==0){
+
+let x=(-b)/(2*a);
+
+resultado.innerHTML=`
+
+<h2 style="color:#e67e22;">
+
+🟡 Dos raíces reales iguales
+
+</h2>
+
+<p><b>Discriminante = ${D}</b></p>
+
+<p>x₁ = x₂ = <b>${x.toFixed(5)}</b></p>
+
+`;
+
+}
+
+else{
+
+let real=(-b/(2*a)).toFixed(5);
+
+let imag=(Math.sqrt(-D)/(2*a)).toFixed(5);
+
+resultado.innerHTML=`
+
+<h2 style="color:#2563eb;">
+
+🔵 Raíces complejas
+
+</h2>
+
+<p><b>Discriminante = ${D}</b></p>
+
+<p>x₁ = <b>${real} + ${imag}i</b></p>
+
+<p>x₂ = <b>${real} - ${imag}i</b></p>
+
+`;
+
+}
+
+}
+
+function limpiar(){
+
+document.getElementById("a").value="";
+
+document.getElementById("b").value="";
+
+document.getElementById("c").value="";
+
+document.getElementById("resultado").innerHTML="Ingrese los coeficientes y presione <b>Calcular Raíces</b>.";
+
+}
+
+</script>
+
+</body>
+
+</html>
